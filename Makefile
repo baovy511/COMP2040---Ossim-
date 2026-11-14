@@ -1,0 +1,31 @@
+# COMP2040 ossim. Builds with gcc or clang on Linux, macOS and WSL.
+CC      ?= cc
+CFLAGS  ?= -std=c99 -Wall -Wextra -Werror -O2 -g -Iinclude
+SRC      = $(wildcard src/*.c)
+OBJ      = $(SRC:src/%.c=build/%.o)
+BIN      = ossim
+
+all: $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+
+build/%.o: src/%.c include/*.h | build
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+build:
+	mkdir -p build
+
+build/policy_edges: tests/policy_edges.c $(filter-out build/main.o,$(OBJ))
+	$(CC) $(CFLAGS) -o $@ $^
+
+build/deadlock_snapshot: tests/deadlock_snapshot.c src/sync.c src/process.c src/queue.c src/util.c | build
+	$(CC) $(CFLAGS) -o $@ $^
+
+test: $(BIN) build/policy_edges build/deadlock_snapshot
+	sh tests/run.sh
+
+clean:
+	rm -rf build $(BIN)
+
+.PHONY: all test clean

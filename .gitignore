@@ -1,0 +1,21 @@
+# Keep the GitHub repository limited to source, build instructions and tests.
+/*
+!/.gitignore
+!/Makefile
+!/README.md
+!/src/
+!/include/
+!/tests/
+!/workloads/
+!/tools/
+
+# Only simulator tools belong in the code repository.
+/tools/*
+!/tools/generate_workload.py
+!/tools/validate_integration.py
+
+# Generated files inside the source and test directories.
+**/__pycache__/
+*.py[cod]
+*.o
+.DS_Store

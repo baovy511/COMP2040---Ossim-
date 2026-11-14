@@ -1,0 +1,13 @@
+# Independent small hand case; use --no-paging --quantum 2.
+process A arrive=0 prio=2 pages=1
+    cpu 8
+end
+process B arrive=1 prio=1 pages=1
+    cpu 4
+end
+process C arrive=2 prio=1 pages=1
+    cpu 2
+end
+process D arrive=3 prio=3 pages=1
+    cpu 1
+end
